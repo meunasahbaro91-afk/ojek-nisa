@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ZaiRide</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0fdf4;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  max-width: 400px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* HEADER BESAR */
+.header {
+  background: linear-gradient(90deg, #24e46a, #16a34a);
+  color: rgb(250, 245, 245);
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 26px;
+  font-weight: bold;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.header small {
+  font-size: 14px;
+  display: block;
+  margin-top: 5px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+/* INPUT */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-main { background: #22c55e; color: white; }
+.btn-wa { background: #39cb6f; color: rgb(249, 247, 247); }
+.btn-back { background: #94a3b8; color: white; }
+
+/* MAP */
+iframe {
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+/* STRUK */
+.struk p {
+  border-bottom: 1px dashed #ccc;
+  padding: 5px 0;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+/* HIDDEN */
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+  🚀 nisa ojekk
+  <small>Ojek Online Cepat & Aman</small>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1">
+
+  <div class="card">
+    <h3>🛵 Pesan Layanan</h3>
+
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="text" id="jemput" placeholder="Lokasi Jemput">
+    <input type="text" id="tujuan" placeholder="Tujuan">
+
+    <select id="layanan">
+      <option>Ojek</option>
+      <option>Antar Makanan</option>
+      <option>Kirim Barang</option>
+    </select>
+
+    <select id="pembayaran">
+      <option>Cash</option>
+      <option>Transfer</option>
+      <option>E-Wallet</option>
+    </select>
+
+    <iframe 
+      width="100%" height="200"
+      src="https://maps.google.com/maps?q=medan&output=embed">
+    </iframe>
+
+    <button class="btn-main" onclick="buatStruk()">Pesan Sekarang</button>
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+
+  <div class="card struk">
+    <h3>🧾 Struk</h3>
+
+    <p id="s_nama"></p>
+    <p id="s_layanan"></p>
+    <p id="s_driver"></p>
+    <p id="s_jemput"></p>
+    <p id="s_tujuan"></p>
+    <p id="s_bayar"></p>
+    <p id="s_total"></p>
+
+    <p id="status">⏳ Mencari driver...</p>
+
+    <button class="btn-wa" onclick="kirimWA()">Kirim ke WhatsApp</button>
+    <button class="btn-back" onclick="kembali()">⬅ Kembali</button>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Hubungi kami</p>
+  <a href="https://wa.me/6283180635347" style="color:#08973c;">📱 WhatsApp</a><br>
+  <a href="https://instagram.com/nisawidiatuluhya" style="color:#E1306C;">📸 Instagram</a>
+</div>
+
+</div>
+
+<script>
+let datapemesanan = "";
+
+function buatStruk() {
+  let nama = document.getElementById("nama").value;
+  let jemput = document.getElementById("jemput").value;
+  let tujuan = document.getElementById("tujuan").value;
+  let layanan = document.getElementById("layanan").value;
+  let bayar = document.getElementById("pembayaran").value;
+
+  if (!nama || !jemput || !tujuan) {
+    alert("Isi semua data!");
+    return;
+  }
+
+  let driverList = ["Budi ⭐", "Andi ⭐", "Rizky ⭐"];
+  let driver = driverList[Math.floor(Math.random()*driverList.length)];
+
+  let jarak = Math.floor(Math.random()*10) + 1;
+  let total = jarak * 2000;
+
+  document.getElementById("s_nama").innerText = "👤 " + nama;
+  document.getElementById("s_layanan").innerText = "🚗 " + layanan;
+  document.getElementById("s_driver").innerText = "👨‍✈️ Driver: " + driver;
+  document.getElementById("s_jemput").innerText = "📍 " + jemput;
+  document.getElementById("s_tujuan").innerText = "🎯 " + tujuan;
+  document.getElementById("s_bayar").innerText = "💳 " + bayar;
+  document.getElementById("s_total").innerText = "💰 Rp " + total;
+
+  dataPesanan =
+    "ZaiRide\n" +
+    "Nama: " + nama +
+    "\nLayanan: " + layanan +
+    "\nDriver: " + driver +
+    "\nJemput: " + jemput +
+    "\nTujuan: " + tujuan +
+    "\nBayar: " + bayar +
+    "\nTotal: Rp " + total;
+
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
+  setTimeout(() => {
+    document.getElementById("status").innerText = "🚗 Driver ditemukan";
+  }, 2000);
+
+  setTimeout(() => {
+    document.getElementById("status").innerText = "📍 Driver menuju lokasi";
+  }, 4000);
+}
+
+function kembali() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page1").classList.remove("hidden");
+}
+
+function kirimWA() {
+  window.open("https://wa.me/6283180635347?text=" + encodeURIComponent(dataPesanan));
+}
+</script>
+
+</body>
+</html>
